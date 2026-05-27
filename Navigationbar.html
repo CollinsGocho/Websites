@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>HorizonNav | Sleek Horizontal Navbar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #eef2f7 0%, #d9e2ec 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* main card container for elegance */
+    .navbar-container {
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(2px);
+      border-radius: 3rem;
+      padding: 0.75rem 1.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.6);
+      transition: all 0.2s ease;
+    }
+
+    /* ---- HORIZONTAL NAVBAR (core styling) ---- */
+    .nav-bar {
+      background: #1e2a3e;
+      border-radius: 4rem;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+
+    /* Remove default list styling */
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      /* horizontal layout — classic flex for inline behavior but full control */
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* each list item: no markers, inline-block context */
+    .nav-menu li {
+      display: inline-block;   /* alternative inline-block approach */
+      /* but inside flex it's already flex item, yet keep it compatible */
+      margin: 0;
+      padding: 0;
+    }
+
+    /* links: transform list items into block-level clickable areas inside li */
+    .nav-menu a {
+      display: inline-block;   /* inline-block gives block padding but inline flow */
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 3rem;
+      transition: all 0.25s ease-in-out;
+      letter-spacing: 0.5px;
+      background: transparent;
+      color: #f0f3f8;
+      font-family: inherit;
+      /* clean text */
+      text-shadow: 0 1px 0 rgba(0,0,0,0.1);
+    }
+
+    /* ----- pseudo-classes: hover & active (focus also for a11y but main :hover and :active) ----- */
+    .nav-menu a:hover {
+      background: #3b5d8c;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* active state (when clicking the link) — gives momentary feedback */
+    .nav-menu a:active {
+      background: #0f2c3e;
+      transform: translateY(2px);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: 0.05s linear;
+      color: #ffdb8e;
+    }
+
+    /* current page link: distinct background color */
+    .nav-menu a.current-page {
+      background: #e8893c;     /* vibrant orange-amber to stand out */
+      color: #1e2a3e;
+      font-weight: 700;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.15);
+      text-shadow: none;
+    }
+
+    /* optional hover on current page keeps consistency but overrides slightly? */
+    .nav-menu a.current-page:hover {
+      background: #f5a65b;
+      color: #0f1a24;
+      transform: translateY(-1px);
+    }
+
+    .nav-menu a.current-page:active {
+      background: #c96f2c;
+      transform: translateY(1px);
+    }
+
+    /* focus style for accessibility (bonus) */
+    .nav-menu a:focus-visible {
+      outline: 3px solid #ffbc6e;
+      outline-offset: 3px;
+      border-radius: 3rem;
+    }
+
+    /* decorative page content — aesthetics bonus */
+    .hero-section {
+      margin-top: 3rem;
+      background: white;
+      max-width: 800px;
+      width: 100%;
+      border-radius: 2.5rem;
+      padding: 2rem 2rem;
+      text-align: center;
+      backdrop-filter: blur(0px);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 25px 40px -20px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255,255,240,0.8);
+      transition: all 0.3s;
+    }
+
+    .hero-section h2 {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #1e2a3e, #2c4c6e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-section p {
+      font-size: 1.1rem;
+      color: #2c3e44;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .hero-section .badge {
+      background: #e8893c20;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #c95f1a;
+      backdrop-filter: blur(2px);
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #2c4f6e;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* small responsive: if screen too narrow, menu remains horizontal but wraps gracefully */
+    @media (max-width: 550px) {
+      .nav-menu a {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+      }
+      .navbar-container {
+        padding: 0.5rem 0.8rem;
+      }
+      .hero-section h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar-container">
+  <nav class="nav-bar" aria-label="Main navigation">
+    <ul class="nav-menu">
+      <!-- 4 links: Home, About, Services, Contact -->
+      <!-- Current page simulation: we set "Home" as the active page (current-page class) -->
+      <li><a href="#" class="current-page" id="nav-home">Home</a></li>
+      <li><a href="#" id="nav-about">About</a></li>
+      <li><a href="#" id="nav-services">Services</a></li>
+      <li><a href="#" id="nav-contact">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- Dynamic content panel to demonstrate "current page" switching and interactive update -->
+<div class="hero-section" id="contentPanel">
+  <h2 id="pageTitle"> Home</h2>
+  <p id="pageDescription">Welcome to our vibrant space! This is the <strong>Home</strong> section. Use the navbar above to explore. The <strong>active link</strong> always shows a distinct amber background (current page indicator). Hover effects, active clicks, and smooth transitions are fully functional.</p>
+  <div class="badge"> CSS pseudo-classes: :hover & :active ✨</div>
+</div>
+
+<footer>
+   inline-block | flex layout | current page highlight + pure CSS interactivity
+</footer>
+
+<script>
+  (function() {
+    // Get all nav links
+    const navLinks = document.querySelectorAll('.nav-menu a');
+    // Get content elements
+    const pageTitleEl = document.getElementById('pageTitle');
+    const pageDescEl = document.getElementById('pageDescription');
+
+    // Page data mapping (simulate content for each "page")
+    const pageData = {
+      'Home': {
+        title: ' Home',
+        desc: 'Welcome to our vibrant space! This is the <strong>Home</strong> section. Use the navbar above to explore. The <strong>active link</strong> always shows a distinct amber background (current page indicator). Hover effects, active clicks, and smooth transitions are fully functional. Enjoy modern navbar aesthetics with pseudo-class mastery.'
+      },
+      'About': {
+        title: ' About Us',
+        desc: 'We are a creative team passionate about frontend craftsmanship. This horizontal navbar demonstrates semantic HTML, CSS pseudo-classes (:hover, :active), list reset, and inline-block link styling. The current page uses a different background color (#e8893c). We value design and functionality.'
+      },
+      'Services': {
+        title: ' Services',
+        desc: 'Our services include UI/UX design, responsive development, performance optimization, and accessible web components. This navbar shows how :active provides instant click feedback and :hover raises elegance. Each link has smooth rounded pill style and block padding for better hit area.'
+      },
+      'Contact': {
+        title: ' Contact',
+        desc: 'Reach us at hello@horizonnav.web or via social channels. The navbar maintains consistent behavior: inline-block anchors inside list items, flex horizontal arrangement, and the \'.current-page\' class changes background to a distinct orange tone. Try clicking other links!'
+      }
+    };
+
+    // Helper: update active page and refresh content
+    function setActivePage(activeLinkElement, pageName) {
+      // Remove current-page class from all links
+      navLinks.forEach(link => {
+        link.classList.remove('current-page');
+      });
+      // Add current-page class to clicked link
+      activeLinkElement.classList.add('current-page');
+
+      // update content panel based on pageName
+      if (pageData[pageName]) {
+        pageTitleEl.innerHTML = pageData[pageName].title;
+        pageDescEl.innerHTML = pageData[pageName].desc;
+      } else {
+        // fallback (should never happen)
+        pageTitleEl.innerHTML = ` ${pageName}`;
+        pageDescEl.innerHTML = `Content for ${pageName} is ready. Explore the active link colors.`;
+      }
+    }
+
+    // Add click event listeners to each nav link
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(event) {
+        event.preventDefault();  // prevent hash/fragment jumps, but keep simulated navigation
+        const linkText = this.innerText.trim();  // "Home", "About", etc.
+        
+        // update active page and content
+        setActivePage(this, linkText);
+        
+        // Optional: push state to keep consistent? not needed but ensures demo works
+        // You could also update browser url but not required for pure demo.
+        // For better accessibility announce change? not needed but lightweight.
+      });
+    });
+
+    // Extra: if any link is manually set as current-page from initial state (Home), ensure the content matches
+    // Already Home is current page, but keep double sync
+    const currentActive = document.querySelector('.nav-menu a.current-page');
+    if (currentActive) {
+      const initialPage = currentActive.innerText.trim();
+      if (initialPage === 'Home') {
+        // already matches content, but ensure content is correct (Home shown)
+        pageTitleEl.innerHTML = pageData['Home'].title;
+        pageDescEl.innerHTML = pageData['Home'].desc;
+      } else {
+        // fallback sync
+        setActivePage(currentActive, initialPage);
+      }
+    } else {
+      // fallback safety: set home active if somehow class missing
+      const homeLink = document.getElementById('nav-home');
+      if (homeLink) {
+        setActivePage(homeLink, 'Home');
+      }
+    }
+  })();
+</script>
+
+<!-- 
+  Explanation of focus requirements:
+  1. Horizontal navbar: ul.nav-menu with flex layout, li elements use inline-block or flex context, links inline-block.
+  2. Four links: Home, About, Services, Contact.
+  3. Current page link has different background color: .current-page class with background: #e8893c (distinct orange).
+  4. CSS pseudo-classes used: :hover (scale/background transition), :active (pressed effect, transform, color).
+  5. List styling: removed bullets (list-style: none), inline/block behavior: anchors set to inline-block or block within flex-items, making full clickable area with padding.
+  6. Aesthetic additions: glassmorphism container, gradient body, card content, smooth shadows, responsive design, transitions, focus-visible outline, nice typography.
+-->
+</body>
+</html>
