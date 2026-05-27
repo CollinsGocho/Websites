@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Reality Motors | Drive Your Ambition</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.65)), 
+                  url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1920&auto=format') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', 'Poppins', system-ui, 'Arial', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.5rem;
+    }
+
+    /* glassmorphic card container */
+    .hero-card {
+      max-width: 1200px;
+      width: 100%;
+      background: rgba(15, 25, 35, 0.68);
+      backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 30px 45px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    /* main heading */
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFD966 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      margin-bottom: 0.5rem;
+      border-left: 6px solid #FFB347;
+      padding-left: 1.2rem;
+      line-height: 1.2;
+    }
+
+    /* animated tagline */
+    .tagline {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #f0f3f8;
+      background: rgba(0, 0, 0, 0.4);
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 50px;
+      margin: 1rem 0 1.8rem 0;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.3px;
+      border-left: 3px solid #FFB347;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #f5f7fe;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    /* custom styling for "h" elements that were originally <h> (non-standard) */
+    .section-title {
+      font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 2rem 0 1rem 0;
+      color: #FFDE9E;
+      letter-spacing: -0.3px;
+      border-bottom: 2px solid rgba(255, 180, 70, 0.5);
+      padding-bottom: 0.5rem;
+      width: fit-content;
+    }
+
+    /* mission & vision split layout */
+    .mission-vision-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 1.2rem 0 1.2rem 0;
+    }
+
+    .mv-card {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 2rem;
+      padding: 1.5rem 1.8rem;
+      backdrop-filter: blur(4px);
+      transition: transform 0.25s ease, background 0.3s;
+      border: 1px solid rgba(255, 215, 120, 0.3);
+    }
+
+    .mv-card:hover {
+      background: rgba(0, 0, 0, 0.6);
+      transform: translateY(-5px);
+      border-color: #FFB347;
+    }
+
+    .mv-card h3 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #FFD966;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mv-card p {
+      font-size: 1.1rem;
+      margin-bottom: 0;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* special fast customer quote highlight */
+    .fast-quote {
+      background: linear-gradient(95deg, #FFB34720, #FFD96620);
+      padding: 1.2rem 1.8rem;
+      border-radius: 2rem;
+      margin: 1.5rem 0 1rem;
+      border-left: 5px solid #FFB347;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #FFF2DF;
+    }
+
+    /* extra stats / modern element */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 2rem 0 0.8rem;
+    }
+
+    .stat {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 2rem;
+      padding: 0.8rem 1.3rem;
+      text-align: center;
+      flex: 1;
+      min-width: 110px;
+      backdrop-filter: blur(4px);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #FFD966;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #dddddd;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #bbb;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 1.5rem;
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 750px) {
+      .hero-card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+        border-left-width: 4px;
+        padding-left: 1rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .mv-card h3 {
+        font-size: 1.5rem;
+      }
+      .tagline {
+        font-size: 1rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+      .fast-quote {
+        font-size: 1rem;
+        padding: 1rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .mission-vision-grid {
+        flex-direction: column;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+    }
+
+    /* subtle animation for entrance */
+    .hero-card {
+      animation: fadeUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* custom styling for old <h> tag if any remains? but we replaced all semantic */
+    /* fixing missing logo hint: we add a brand icon with emoji but not required */
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero-card">
+  <!-- main heading with logo spirit (car icon) -->
+  <h1>
+    <span class="brand-icon"></span> REALITY MOTORS
+  </h1>
+  
+  <!-- punchline / fast service -->
+  <div class="tagline">
+     Where the customer always comes FAST 
+  </div>
+
+  <!-- welcome descriptive text as original plus stronger brand -->
+  <p>
+    Welcome to Reality Motors — your pit stop to automotive excellence. 
+    From first-time drivers to seasoned collectors, we fuel dreams and deliver 
+    reliability at the speed of life. No long waits, no hidden terms, just pure driving passion.
+  </p>
+
+  <!-- our mission replacement using styled section-title -->
+  <div class="section-title">
+    <span></span> Our Mission
+  </div>
+  <p style="margin-top: -0.2rem;">
+    To facilitate the transition from being pedestrians to proud car owners — 
+    crafting seamless, transparent, and exhilarating pathways to vehicle ownership. 
+    We believe every journey begins with the right set of wheels.
+  </p>
+
+  <!-- vision block with same styling -->
+  <div class="section-title">
+    <span></span> Vision
+  </div>
+  <p style="margin-bottom: 1.5rem;">
+    At least 90% of our clients are satisfied — turning first-time buyers into lifelong 
+    advocates. We envision a world where car ownership is accessible, joyful, and 
+    backed by unwavering support.
+  </p>
+
+  <!-- alternative representation: mission & vision as separate cards (to improve visual impact and mirror the original <h> & <p> structure but modern) -->
+  <div class="mission-vision-grid">
+    <div class="mv-card">
+      <h3> Mission in action</h3>
+      <p>Empower individuals to leave the sidewalk and embrace the open road. We provide 
+      flexible financing, quality used & new vehicles, and an honest, no-pressure environment.
+      From zero to driver – we make it happen.</p>
+    </div>
+    <div class="mv-card">
+      <h3> Vision score</h3>
+      <p>90% satisfaction isn’t just a goal — it's our baseline. Every review, every smile, 
+      every referral pushes us closer to redefining car retail. Join a community where 
+      excellence is standard.</p>    </div>
+  </div>
+
+  <!-- fast customer guarantee quote block (original creative sentence with extra style) -->
+  <div class="fast-quote">
+     “FAST doesn’t only mean speed — it means Fast Assistance, Fast Solutions, and Fast Trust. 
+    Reality Motors delivers keys before you finish dreaming.” 
+  </div>
+
+  <!-- quick stats to reinforce satisfaction and transition mission -->
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-number">92%</span>
+      <span class="stat-label">Client Joy</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">24h</span>
+      <span class="stat-label">Fast Approvals</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">1k+</span>
+      <span class="stat-ll">Happy Owners</span>
+    </div>
+  </div>
+  
+  <footer>
+    <span> Reality Motors — shifting dreams into drive.</span><br>
+    <span style="font-size: 0.75rem;">© 2026 Reality Motors | real momentum, real care</span>
+  </footer>
+</div>
+
+<!-- minimal JavaScript for dynamic year or light interactive feedback (brand enhancement) -->
+<script>
+  (function() {
+    // simple console greeting to match the "Reality" spirit
+    console.log(" Reality Motors | Drive with purpose. Satisfaction guaranteed.");
+    
+    // Optional: add a little ripple effect on card hover for fun (already included via CSS)
+    // But we can add a small dynamic year update if needed (footer already static, but improvement)
+    const footerYear = document.querySelector('footer span:last-child');
+    if (footerYear) {
+      const currentYear = new Date().getFullYear();
+      // but we keep the original footer text format so it stays clean.
+      // enhancement: subtle year update but don't override design.
+      // let's just improve without intrusive changes: update copyright line.
+      const copyrightSpan = document.querySelector('footer span:last-child');
+      if(copyrightSpan && copyrightSpan.innerText.includes('© 2025')) {
+        copyrightSpan.innerText = `© ${currentYear} Reality Motors | real momentum, real care`;
+      }
+    }
+    
+    // interactive spark: Add fast 'clicks' effect just for delight (for any card or stat)
+    const interactiveCards = document.querySelectorAll('.mv-card, .stat');
+    interactiveCards.forEach(el => {
+      el.addEventListener('click', () => {
+        // small micro interaction to show "FAST" vibe
+        const originalTransition = el.style.transition;
+        el.style.transform = 'scale(0.98)';
+        el.style.transition = 'transform 0.08s ease';
+        setTimeout(() => {
+          el.style.transform = '';
+          el.style.transition = originalTransition;
+        }, 120);
+      });
+    });
+    
+    // add a reactive message for the tagline for fun
+    const taglineDiv = document.querySelector('.tagline');
+    if(taglineDiv) {
+      taglineDiv.addEventListener('mouseenter', () => {
+        taglineDiv.style.backgroundColor = 'rgba(255, 180, 70, 0.3)';
+        taglineDiv.style.transition = '0.2s';
+      });
+      taglineDiv.addEventListener('mouseleave', () => {
+        taglineDiv.style.backgroundColor = 'rgba(0, 0, 0, 0.4)';
+      });
+    }
+    
+    // also provide small tooltip effect for stats
+    const stats = document.querySelectorAll('.stat');
+    stats.forEach(stat => {
+      stat.setAttribute('title', 'Reality Motors performance metrics');
+    });
+  })();
+</script>
+</body>
+</html>
